@@ -1,0 +1,37 @@
+// Prisma schema for Khata: a simple customer ledger.
+// Use DATABASE_URL in .env to connect to your PostgreSQL database.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Customer {
+  id           String        @id @default(cuid())
+  name         String
+  phone        String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  transactions Transaction[]
+}
+
+model Transaction {
+  id         String          @id @default(cuid())
+  customer   Customer        @relation(fields: [customerId], references: [id])
+  customerId String
+  amount     Int
+  note       String?
+  date       DateTime
+  createdAt  DateTime        @default(now())
+  type       TransactionType
+}
+
+enum TransactionType {
+  CREDIT
+  PAYMENT
+}
