@@ -33,14 +33,14 @@ export default function AddCustomerPage() {
         <section className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="space-y-4">
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-indigo-700">
-              Khata
+              खाता
             </p>
             <h1 className="text-3xl font-semibold text-slate-950">
-              Add a customer
+              Add customer / ग्राहक थप्नुहोस्
             </h1>
             <p className="text-base leading-7 text-slate-600">
-              Add the customer name and phone number. After saving, her profile
-              appears on the home screen.
+              Write the customer name and phone. Then open their ledger and add
+              items.
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export default function AddCustomerPage() {
                 className="mb-2 block text-sm font-semibold text-slate-700"
                 htmlFor="name"
               >
-                Customer name
+                Name / नाम
               </label>
               <input
                 id="name"
@@ -66,7 +66,7 @@ export default function AddCustomerPage() {
                 className="mb-2 block text-sm font-semibold text-slate-700"
                 htmlFor="phone"
               >
-                Phone number
+                Phone / फोन
               </label>
               <input
                 id="phone"
@@ -82,13 +82,13 @@ export default function AddCustomerPage() {
                 href="/"
                 className="inline-flex min-h-[3rem] items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3 text-base font-semibold text-slate-900 transition hover:bg-slate-100"
               >
-                Back to list
+                Back
               </Link>
               <button
                 type="submit"
                 className="inline-flex min-h-[3rem] items-center justify-center rounded-full bg-indigo-600 px-5 py-3 text-base font-semibold text-white transition hover:bg-indigo-700"
               >
-                Save customer
+                Save / सेभ
               </button>
             </div>
           </form>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import NepaliDate from "nepali-date-converter";
 
 async function getCustomer(customerId: string) {
   return prisma.customer.findUnique({
@@ -46,13 +47,22 @@ async function createTransaction(formData: FormData) {
 
 type AddTransactionPageProps = {
   params: { customerId: string } | Promise<{ customerId: string }>;
+  searchParams: { type?: string };
 };
+
+function formatNepaliDate(dateValue: string | Date) {
+  const date = typeof dateValue === "string" ? new Date(dateValue) : dateValue;
+  const nepaliDate = new NepaliDate(date);
+  return nepaliDate.format("DD MMMM YYYY");
+}
 
 export default async function AddTransactionPage({
   params,
+  searchParams,
 }: AddTransactionPageProps) {
   const { customerId } = await params;
   const customer = await getCustomer(customerId);
+  const defaultType = searchParams.type === "PAYMENT" ? "PAYMENT" : "CREDIT";
 
   if (!customer) {
     notFound();
@@ -106,6 +116,7 @@ export default async function AddTransactionPage({
                 <select
                   id="type"
                   name="type"
+                  defaultValue={defaultType}
                   className="w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                 >
                   <option value="CREDIT">Sale on credit</option>
@@ -148,6 +159,10 @@ export default async function AddTransactionPage({
                 defaultValue={new Date().toISOString().slice(0, 10)}
                 className="w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
               />
+              <p className="mt-2 text-sm text-slate-500">
+                English date input only. Actual Nepali BS date for today:{" "}
+                {formatNepaliDate(new Date())}
+              </p>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
