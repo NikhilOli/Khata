@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import NepaliDate from "nepali-date-converter";
+import NepaliDateInput from "@/components/nepali-date-input";
 
 async function getCustomer(customerId: string) {
   return prisma.customer.findUnique({
@@ -152,16 +153,13 @@ export default async function AddTransactionPage({
               >
                 Date
               </label>
-              <input
-                id="date"
+              <NepaliDateInput
                 name="date"
-                type="date"
                 defaultValue={new Date().toISOString().slice(0, 10)}
                 className="w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
               />
               <p className="mt-2 text-sm text-slate-500">
-                English date input only. Actual Nepali BS date for today:{" "}
-                {formatNepaliDate(new Date())}
+                Tap to pick Nepali date (BS format)
               </p>
             </div>
 
